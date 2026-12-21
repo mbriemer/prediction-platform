@@ -1,6 +1,4 @@
-// Update your FAQ.js file to use the native HTML details/summary elements
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 // Add some basic styling for the details elements
 const detailsStyle = {
@@ -20,9 +18,9 @@ const summaryStyle = {
 
 function FAQ() {
   return (
-    <div className="container mt-4">
+    <>
       <div className="d-flex justify-content-between align-items-center mb-4">
-        <h1>Frequently Asked Questions</h1>
+        <h2>Frequently Asked Questions</h2>
         <Link to="/" className="btn btn-secondary">Back to Home</Link>
       </div>
       
@@ -41,14 +39,14 @@ function FAQ() {
           <p>Points are awarded through two mechanisms:</p>
           <ol>
             <li><strong>Last K Users Bonus:</strong> The last k users who make predictions before a question resolves receive R bonus points each.</li>
-            <li><strong>Cross-Entropy Market Scoring Rule (CE-MSR):</strong> Earlier users are scored based on how their prediction compares to the previous prediction using a cross-entropy formula:</li>
+            <li><strong>Cross-Entropy Market Scoring Rule (CE-MSR):</strong> Earlier users are scored by how much closer their prediction q<sup>(t)</sup> is to the final prediction r than the prediction right before theirs, q<sup>(t-1)</sup>. The first prediction is compared to 50%.</li>
           </ol>
           <div className="card p-3 mb-3 bg-light">
             <p className="text-center">
               S(r, q<sup>(t)</sup>, q<sup>(t-1)</sup>) = -H(r, q<sup>(t)</sup>) + H(r, q<sup>(t-1)</sup>) = Σ<sub>i</sub> r<sub>i</sub> log(q<sub>i</sub><sup>(t)</sup>/q<sub>i</sub><sup>(t-1)</sup>)
             </p>
           </div>
-          <p>This formula rewards users whose predictions move the consensus in the right direction.</p>
+          <p>This formula rewards users whose predictions move the consensus towards the final prediction. Moving it further away costs points, so scores can be negative.</p>
         </div>
       </details>
       
@@ -79,7 +77,7 @@ function FAQ() {
           <p>The scoring system rewards both accurate forecasting and being among the last participants to predict before resolution.</p>
         </div>
       </details>
-    </div>
+    </>
   );
 }
 
