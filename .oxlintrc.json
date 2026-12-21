@@ -1,0 +1,10 @@
+{
+  "plugins": ["react", "import", "oxc"],
+  "ignorePatterns": ["**/dist/**"],
+  "rules": {
+    "react/exhaustive-deps": "warn",
+    "react/rules-of-hooks": "error",
+    // Also flags loading data when a page opens, which is what effects are for
+    "react/set-state-in-effect": "off"
+  }
+}

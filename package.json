@@ -1,0 +1,22 @@
+{
+  "name": "prediction-platform",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "build": "npm run build --workspace frontend",
+    "start": "npm run start --workspace backend",
+    "test": "npm run test --workspace backend",
+    "lint": "oxlint --deny-warnings"
+  },
+  "devDependencies": {
+    "oxlint": "^1.99.0"
+  },
+  "engines": {
+    "node": ">=22.22.0 <25"
+  }
+}

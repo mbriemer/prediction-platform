@@ -1,0 +1,19 @@
+# Render Blueprint: one web service that serves both the API and the frontend.
+# See "Deployment" in README.md.
+services:
+  - type: web
+    name: prediction-platform
+    runtime: node
+    plan: free
+    region: frankfurt
+    # Building the frontend needs development dependencies, which npm skips by
+    # default if NODE_ENV is production
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false # Render asks for the value when creating the service
